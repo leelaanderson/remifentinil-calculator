@@ -30,6 +30,8 @@ def clean(s):
 SKIP_PREFIX = ("<system-reminder", "[SYSTEM NOTIFICATION", "<task-notification", "<local-command",
                "<command-name", "[Subagent hand-back]", "Caveat:")
 
+SKIP_ANYWHERE = ("<agent-message", "[Subagent hand-back]", "[SYSTEM NOTIFICATION", "<task-notification")
+
 def text_of(content):
     """Return (text, had_image) for a message's content."""
     if isinstance(content, str):
@@ -74,7 +76,7 @@ def main():
                 continue
             text, img = text_of(content)
             text = text.strip()
-            if not text or text.startswith(SKIP_PREFIX):
+            if not text or text.startswith(SKIP_PREFIX) or any(k in text for k in SKIP_ANYWHERE):
                 continue
             if img:
                 text += "\n\n_(an image was attached)_"
